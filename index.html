@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>데모CRM | 뷰티샵 CRM</title>
+<meta name="claude:search" content="데모CRM이라는 가상의 뷰티샵 CRM 서비스 소개 메인 페이지입니다. 헤드라인, 가입 신청 버튼과 상담 문의 버튼, 가입자 수와 요금 통계 카드가 있는 랜딩 페이지 데모입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{word-break:keep-all;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;color:#0a0a0a;background:#fff;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1152px;margin:0 auto;padding:0 32px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+  header .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
+  .logo img{height:33px;display:block}
+  nav{display:flex;gap:28px;font-size:14px;color:#374151;font-weight:500}
+  nav a:hover{color:#0a0a0a}
+  .h-right{display:flex;align-items:center;gap:12px}
+  .tel{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;margin-right:0}
+  .tel svg{color:#1d5be6}
+  .btn-sm{background:#0a0a0a;color:#fff;font-size:14px;font-weight:700;padding:10px 16px;border-radius:8px}
+
+  /* Hero */
+  .hero{position:relative;padding:96px 0 96px;
+    background-image:linear-gradient(#eef0f3 1px,transparent 1px),linear-gradient(90deg,#eef0f3 1px,transparent 1px);
+    background-size:40px 40px}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,0) 60%,rgba(255,255,255,.6));pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #e5e7eb;border-radius:999px;background:#fff;font-size:13px;color:#374151;font-weight:500}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#1d5be6;display:block}
+  h1{margin-top:22px;font-size:56px;line-height:1.16;font-weight:800;letter-spacing:-.03em}
+  h1 em{font-style:normal;color:#1d5be6}
+  .desc{margin-top:26px;font-size:17px;line-height:1.7;color:#4b5563;max-width:740px;word-break:keep-all}
+  .cta{margin-top:50px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:53px;padding:0 24px;border-radius:9px;font-size:16px;font-weight:600}
+  .btn-dark{background:#0a0a0a;color:#fff}
+  .btn-line{background:#fff;border:1px solid #e5e7eb}
+  .btn-blue{background:#eef4ff;border:1px solid #a9c4f5;color:#1d5be6}
+  .btn:hover{filter:brightness(.96)}
+  .btn-primary{background:#1d5be6;color:#fff;font-weight:700;padding:0 30px;box-shadow:0 2px 6px rgba(29,91,230,.18);transition:transform .15s,box-shadow .15s}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(29,91,230,.25);filter:none}
+  .btn-primary svg{transition:transform .15s}
+  .btn-primary:hover svg{transform:translateX(3px)}
+  .btn-line{color:#374151}
+  .signup{position:relative;display:inline-flex}
+  .bubble{position:absolute;left:0;bottom:calc(100% + 8px);white-space:nowrap;font-size:12px;font-weight:600;color:#1d5be6;background:#eef4ff;border:1px solid #a9c4f5;padding:4px 10px;border-radius:999px;animation:bob 1.6s ease-in-out infinite}
+  .bubble::after{content:"";position:absolute;left:22px;top:100%;border:5px solid transparent;border-top-color:#a9c4f5}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+  @media (prefers-reduced-motion:reduce){.bubble{animation:none}}
+
+  /* Stats */
+  .stats{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .stat{padding:28px 28px 30px}
+  .stat+.stat{border-left:1px solid #e5e7eb}
+  .stat .lab{font-size:12px;color:#4b5563}
+  .stat .num{margin-top:10px;font-size:38px;font-weight:800;letter-spacing:-.02em}
+  .stat .num.blue{color:#1d5be6}
+  .stat .sub{margin-top:8px;font-size:13px;color:#4b5563}
+
+  @media (max-width:900px){
+    nav{display:none}
+    h1{font-size:38px}
+    .stats{grid-template-columns:1fr}
+    .stat+.stat{border-left:0;border-top:1px solid #e5e7eb}
+  }
+  @media (max-width:560px){.tel span{display:none}h1{font-size:30px}.desc{font-size:15px}}
+  .txtlogo{display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:800;letter-spacing:-.03em;color:#0a0a0a}
+  .txtlogo .mk{width:30px;height:30px;border-radius:8px;background:#1d5be6;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="txtlogo"><span class="mk">D</span>데모CRM</span></a>
+    <nav>
+      <a href="#features">핵심 기능</a>
+      <a href="#industries">적용 분야</a>
+      <a href="#compare">타사 비교</a>
+      <a href="#cases">도입 사례</a>
+      <a href="#pricing">요금 안내</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="h-right">
+      <a href="tel:0000-0000" class="tel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>고객센터 0000-0000</span>
+      </a>
+      <a href="#contact" class="btn-sm">도입 문의</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="badge"><i></i>뷰티샵 CRM · 네이버 예약 · 매출 관리 · 스마트AI 리포트</div>
+    <h1>1인샵부터 대형 프랜차이즈까지<br>사용할 수 있는 뷰티샵 CRM <em>데모CRM</em></h1>
+    <p class="desc">1인샵과 소규모 매장은 물론 대형 프랜차이즈까지, 누구나 쉽게 사용할 수 있는 고객관리 프로그램입니다. 고객관리, 네이버예약 무료 연동, 매출·재고 관리, 스마트AI 리포트까지 매장 운영에 필요한 기본 기능을 제공합니다.</p>
+    <div class="cta">
+      <div class="signup">
+        <span class="bubble">사용 경험이 있다면 빠르게</span>
+        <a href="verify.html" class="btn btn-primary">즉시 가입신청하기
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <a href="tel:0000-0000" class="btn btn-line">도입 상담 문의 (0000-0000)
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lab">가입자 수</div><div class="num">40,000+</div><div class="sub">1인샵 · 소규모 매장 · 프랜차이즈</div></div>
+      <div class="stat"><div class="lab">사용자 수</div><div class="num">230,000+</div><div class="sub">사용자 수 230,000+</div></div>
+      <div class="stat"><div class="lab">기본 프로그램 요금</div><div class="num blue">월 19,900원</div><div class="sub">부가세 별도 · 2년 약정 시 (선택 부가서비스 별도)</div></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
