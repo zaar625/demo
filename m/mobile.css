@@ -1,0 +1,61 @@
+/* 모바일 버전: 화면 폭과 상관없이 휴대폰 레이아웃으로 보여요.
+   노트북에서 열면 가운데 휴대폰 크기 화면으로 보여서 발표에 쓰기 좋아요. */
+html{background:#e9ecf1;overflow-y:auto}
+body{max-width:420px;margin:0 auto;min-height:100vh;box-shadow:0 0 0 1px #dfe3ea,0 20px 60px rgba(15,23,42,.12);position:relative}
+@media (min-width:480px){html{padding:24px 0}body{min-height:calc(100vh - 48px);border-radius:28px;overflow:clip}}
+
+/* 헤더 */
+header{position:sticky;top:0}
+header .wrap,.hd{height:56px!important;padding:0 16px!important;max-width:none!important}
+nav{display:none!important}
+.tel span{display:none}
+.tel svg{width:20px;height:20px}
+.btn-sm{padding:8px 12px!important;font-size:13px!important}
+.logo img{height:27px!important}
+.txtlogo{font-size:17px!important}.txtlogo .mk{width:26px!important;height:26px!important;font-size:14px!important}
+.home{font-size:13px!important}
+
+/* 메인 */
+.wrap{padding:0 18px!important}
+.hero{padding:36px 0 40px!important;background-size:28px 28px!important}
+.badge{font-size:11.5px!important;padding:6px 11px!important;line-height:1.4}
+h1{font-size:28px!important;line-height:1.28!important;margin-top:16px!important}
+.desc{font-size:15px!important;margin-top:16px!important}
+.cta{flex-direction:column;gap:10px!important;margin-top:46px!important}
+.cta .signup,.cta>.btn{width:100%}
+.cta .btn{width:100%;justify-content:center;height:54px!important;font-size:16px!important}
+.stats{grid-template-columns:1fr!important;margin-top:32px!important;border-radius:14px!important}
+.stat{padding:18px 20px!important;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+.stat .lab{grid-column:1;font-size:12.5px!important}
+.stat .num{grid-column:2;grid-row:1/3;margin:0!important;font-size:24px!important;text-align:right}
+.stat .sub{grid-column:1;font-size:12px!important;margin-top:3px!important}
+.stat+.stat{border-left:0!important;border-top:1px solid #e5e7eb}
+
+/* 가입 단계 공통 */
+main{padding:24px 16px 28px!important;max-width:none!important}
+.eyebrow{font-size:12px!important}
+.lead{font-size:14.5px!important}
+.card{padding:20px 16px 6px!important;border-radius:14px!important;margin-top:16px!important}
+.card-t h2{font-size:16.5px!important}
+.card-d{font-size:13px!important;margin-bottom:16px!important}
+.ipt,.sel{height:50px;font-size:16px!important}
+.grid2{grid-template-columns:1fr!important}
+.steps{gap:5px!important;font-size:11.5px!important;flex-wrap:nowrap}
+.steps .ln{width:12px!important;flex-shrink:1}
+.steps .s{gap:5px!important;white-space:nowrap}
+.drop{padding:22px 14px!important}
+
+/* 휴대폰 인증: 통신사 한 줄, 번호+버튼 한 줄 */
+.row{flex-wrap:wrap}
+.row .sel{width:100%!important}
+.row .ipt{flex:1 1 0}
+.code-wrap{flex:1 1 0}
+
+/* 아래 고정 버튼 */
+button.submit{position:sticky;bottom:12px;z-index:5;box-shadow:0 8px 20px rgba(29,91,230,.25)}
+button.submit:disabled{box-shadow:none}
+.help{font-size:12.5px!important}
+
+/* 팝업 */
+.ov{padding:16px!important}
+.pop{border-radius:18px!important;padding:26px 20px 20px!important}
