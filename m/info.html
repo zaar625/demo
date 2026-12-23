@@ -119,6 +119,17 @@
   .row.is-err .ipt{border-color:#dc2626}
   .row.is-err .ipt:focus{box-shadow:0 0 0 3px rgba(220,38,38,.12)}
   .sbtn:disabled{border-color:#d1d5db;color:#9ca3af;cursor:not-allowed;background:#fff}
+  /* 아이디·매장 형태는 작게 */
+  .lite{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 12px;margin-bottom:20px;padding-bottom:4px;border-bottom:1px dashed #e5e7eb}
+  .lite .fld{margin-bottom:12px}
+  .lite .fld>label{font-size:12px;color:#6b7280;margin-bottom:5px}
+  .lite .ipt{height:40px;font-size:14px;padding:0 11px;border-radius:8px}
+  .lite .sbtn{height:40px;font-size:12.5px;padding:0 10px;border-radius:8px}
+  .lite .seg{gap:6px}
+  .lite .seg span{height:40px;flex-direction:row;gap:5px;font-size:13.5px;border-width:1px;border-radius:8px}
+  .lite .seg small{display:none}
+  .lite .msg{font-size:11.5px;margin-top:5px}
+  @media (max-width:560px){.lite{grid-template-columns:1fr}}
   .notice{font-size:12.5px;color:#6b7280;background:#f8fafc;border-radius:9px;padding:11px 13px;margin:-4px 0 18px;line-height:1.55}
 
   .submit{width:100%;height:56px;margin-top:26px;border:0;border-radius:11px;background:#1d5be6;color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -184,8 +195,9 @@
   <section class="card" id="sec2">
     <div class="card-t"><span class="no">2</span><h2>가입자 정보</h2></div>
     <p class="card-d">사업자등록증에서 읽어 온 칸에는 '자동 입력' 표시가 붙어요. 다른 부분이 있으면 바로 고쳐 주세요.</p>
+    <div class="lite">
     <div class="fld"><label for="fUserId">사용할 아이디</label>
-      <div class="row"><input class="ipt" id="fUserId" autocomplete="username" maxlength="20" placeholder="영문, 숫자 6자 이상" aria-describedby="idMsg"><button class="sbtn" id="btnIdChk" type="button" disabled>중복확인</button></div>
+      <div class="row"><input class="ipt" id="fUserId" autocomplete="username" maxlength="20" placeholder="영문, 숫자 6자 이상" aria-describedby="idMsg"></div>
       <p class="msg" id="idMsg">영문과 숫자로 6자 이상 입력해 주세요. 특수문자는 쓸 수 없어요.</p>
     </div>
     <div class="fld"><label>매장 형태</label>
@@ -193,7 +205,8 @@
         <label><input type="radio" name="storeType" value="개인살롱" checked><span>개인살롱<small>매장 1개</small></span></label>
         <label><input type="radio" name="storeType" value="프랜차이즈"><span>프랜차이즈<small>매장 2개 이상</small></span></label>
       </div>
-      <p class="msg">매장이 2개 이상이면 프랜차이즈를 선택해 주세요.</p>
+      <p class="msg">매장이 2개 이상이면 프랜차이즈를 골라 주세요.</p>
+    </div>
     </div>
     <div class="fld ocr"><label for="fBizName">상호 <span class="auto">자동 입력</span></label><input class="ipt" id="fBizName" placeholder="예) 핸드뷰티"></div>
     <div class="fld ocr"><label for="fBizNo">사업자등록번호 <span class="auto">자동 입력</span></label><input class="ipt" id="fBizNo" inputmode="numeric" maxlength="12" placeholder="000-00-00000"></div>
@@ -363,23 +376,17 @@
   })();
   // 아이디: 입력하는 동안 형식 확인 (영문·숫자 6자 이상, 특수문자 제외)
   (function(){
-    var TAKEN=['admin1','test01','demo01','handsos','democrm'];
-    var id=$('fUserId'),m=$('idMsg'),btn=$('btnIdChk'),box=id.parentNode;
+    var id=$('fUserId'),m=$('idMsg'),box=id.parentNode;
     var HINT='영문과 숫자로 6자 이상 입력해 주세요. 특수문자는 쓸 수 없어요.';
     function set(cls,msg){m.className='msg'+(cls?' '+cls:'');m.textContent=msg;box.classList.remove('is-ok','is-err');if(cls)box.classList.add(cls==='ok'?'is-ok':'is-err');}
     function check(){
       var v=id.value;
-      if(!v){set('',HINT);btn.disabled=true;return false;}
-      if(/[^A-Za-z0-9]/.test(v)){set('err','특수문자, 공백, 한글은 쓸 수 없어요. 영문과 숫자만 입력해 주세요.');btn.disabled=true;return false;}
-      if(v.length<6){set('err','6자 이상 입력해 주세요. (지금 '+v.length+'자)');btn.disabled=true;return false;}
-      set('ok','✓ 사용할 수 있는 형식이에요. 중복확인을 눌러 주세요.');btn.disabled=false;return true;
+      if(!v){set('',HINT);return false;}
+      if(/[^A-Za-z0-9]/.test(v)){set('err','특수문자, 공백, 한글은 쓸 수 없어요. 영문과 숫자만 입력해 주세요.');return false;}
+      if(v.length<6){set('err','6자 이상 입력해 주세요. (지금 '+v.length+'자)');return false;}
+      set('ok','✓ 사용할 수 있는 아이디예요.');return true;
     }
     id.addEventListener('input',check);
-    btn.addEventListener('click',function(){
-      if(!check())return;
-      if(TAKEN.indexOf(id.value.toLowerCase())!==-1){set('err','이미 사용 중인 아이디예요. 다른 아이디를 입력해 주세요.');return;}
-      set('ok','✓ 사용할 수 있는 아이디예요.');
-    });
   })();
   function update(){}
 

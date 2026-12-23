@@ -62,3 +62,7 @@ button.submit:disabled{box-shadow:none}
 
 /* 약정 카드는 한 줄씩 */
 .plans{grid-template-columns:1fr!important}
+
+/* 아이디·매장 형태는 한 줄씩 */
+.lite{grid-template-columns:1fr!important}
+.lite .ipt{height:42px!important}
