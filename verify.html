@@ -127,7 +127,7 @@
         <label class="chk"><input type="checkbox" class="ag"><span>마케팅 정보 수신 동의 <span class="opt">(선택)</span></span></label>
       </div>
 
-      <button class="submit" id="btnSubmit" disabled>가입하기
+      <button class="submit" id="btnSubmit">가입하기
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
     </div>
     <p class="help">가입이 어려우신가요? 고객센터 <b>0000-0000</b></p>
@@ -168,7 +168,7 @@
   function update(){
     btnSend.disabled=verified||phone.value.length<10;
     var agreed=ags.filter(function(a){return a.classList.contains('req');}).every(function(a){return a.checked;});
-    btnSubmit.disabled=!(verified&&name.value.trim()&&birth.value.length===8&&agreed);
+    btnSubmit.disabled=false; // 데모: 항상 누를 수 있어요
   }
 
   btnSend.addEventListener('click',function(){
